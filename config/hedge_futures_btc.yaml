@@ -1,0 +1,44 @@
+```yaml
+bp:
+  api_public_key_b64: "填你的公私鑰"
+  api_secret_key_b64: "填你的公私鑰"
+  base_url: "https://api.backpack.exchange"
+  symbol: "BTC_USDC_PERP"                     # BTC 永續合約
+  window: 5000
+  debug: false
+
+aster:
+  api_key: "填你的公私鑰"
+  api_secret: "填你的公私鑰"
+  base_url: "https://fapi.asterdex.com"
+  symbol: "BTCUSDT"                           # BTC 永續合約
+  recv_window: 5000
+  debug: false
+
+trade:
+  # 下單數量設置（隨機化，防女巫，BTC數量精度4位）
+  quantity: "0.002"                         # 後備數量（約$120@60k）
+  quantity_min: "0.001"                     # 最小下單數量（約$60）
+  quantity_max: "0.005"                     # 最大下單數量（約$300）
+  quantity_increment: "0.0001"              # 數量步進（向下取整到0.0001）
+
+  # 持倉時間設置（兩腿之間，模擬真人持倉隨機性）
+  between_legs_sleep: 120                   # 後備持倉時間（秒）
+  hold_time_min: 60                         # 最小持倉時間（秒，縮短以加速循環）
+  hold_time_max: 120                        # 最大持倉時間（秒，縮短以加速循環）
+  jitter_seconds: 30                        # 隨機抖動（秒）
+
+  # 開倉頻率設置（每輪循環間隔，模擬真人開單頻率隨機性）
+  cycle_sleep: 190                          # 後備循環間隔（秒）
+  cycle_sleep_min: 160                      # 最小循環間隔（秒）
+  cycle_sleep_max: 240                      # 最大循環間隔（秒）
+
+  # 交易與風控參數
+  offset_percent: 0.01                      # 掛單價格偏移（0.1%，約$60@60k，更易成交）
+  first_wait_seconds: 5                     # 每輪循環開始前的初始等待時間（秒）
+  stop_before_funding_minutes: 5            # 資金費率結算前停止交易的時間（分鐘）
+  post_only: true                           # 是否使用 post-only 掛單（未使用，因API不支援）
+  max_slippage_percent: 0.5                 # 最大允許滑點百分比（0.5%）
+  max_position_pct: 0.1                     # 單邊倉位上限（帳戶餘額的10%，未使用）
+  leverage_recommended: 3                   # 建議的Backpack槓桿倍數（逐倉模式，需手動設置）
+```

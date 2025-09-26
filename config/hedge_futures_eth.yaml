@@ -1,0 +1,42 @@
+bp:
+  api_public_key_b64: "填你的公私鑰"   # Backpack 公鑰（base64編碼），用於API認證
+  api_secret_key_b64: "填你的公私鑰"   # Backpack 私鑰（base64編碼），用於API認證
+  base_url: "https://api.backpack.exchange"   # Backpack API 網址
+  symbol: "ETH_USDC_PERP"                     # ETH 永續合約交易對
+  window: 5000                                # API 時間窗（毫秒），用於請求時間戳驗證
+  debug: false                                # 是否開啟 debug 模式（打印詳細日誌）
+
+aster:
+  api_key: "填你的公私鑰"   # Aster 公鑰，單行
+  api_secret: "填你的公私鑰" # Aster 私鑰，單行
+  base_url: "https://fapi.asterdex.com"       # Aster API 網址（合約）
+  symbol: "ETHUSDT"                           # ETH 永續合約交易對
+  recv_window: 5000                           # API 時間窗（毫秒）
+  debug: false                                # 是否開啟 debug 模式
+
+trade:
+  # 下單數量設置（支援隨機化，防女巫，ETH數量精度2位）
+  quantity: "0.31"                          # 後備數量（當未設置 min/max 時使用，約$1200@4000）
+  quantity_min: "0.25"                      # 最小下單數量（隨機範圍下限，約$1000）
+  quantity_max: "0.37"                      # 最大下單數量（隨機範圍上限，約$1500）
+  quantity_increment: "0.01"                # 數量步進（向下取整到0.01）
+
+  # 持倉時間設置（兩腿之間，模擬真人持倉隨機性）
+  between_legs_sleep: 120                   # 後備持倉時間（秒，當未設置 min/max 時使用）
+  hold_time_min: 120                        # 最小持倉時間（秒）
+  hold_time_max: 240                        # 最大持倉時間（秒）
+  jitter_seconds: 30                        # 隨機抖動（秒，應用於持倉和循環間隔）
+
+  # 開倉頻率設置（每輪循環間隔，模擬真人開單頻率隨機性）
+  cycle_sleep: 190                          # 後備循環間隔（秒，當未設置 min/max 時使用）
+  cycle_sleep_min: 100                      # 最小循環間隔（秒）
+  cycle_sleep_max: 240                      # 最大循環間隔（秒）
+
+  # 交易與風控參數
+  offset_percent: 0.012                       # 掛單價格偏移百分比（相對於最新價格，0.12%）
+  first_wait_seconds: 5                    # 每輪循環開始前的初始等待時間（秒）
+  stop_before_funding_minutes: 5            # 資金費率結算前停止交易的時間（分鐘）
+  post_only: true                           # 是否使用 post-only 掛單（僅限 maker 訂單，目前未使用，因為API不支援）
+  max_slippage_percent: 0.5                 # 最大允許滑點百分比（0.5%）
+  max_position_pct: 0.1                     # 單邊倉位上限（帳戶餘額的10%，目前未使用）
+  leverage_recommended: 3                   # 建議的Backpack槓桿倍數（逐倉模式，需手動設置）
